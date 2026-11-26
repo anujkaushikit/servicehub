@@ -1,0 +1,36 @@
+
+@import "tailwindcss";
+@import "./styles/themes.css";
+
+/* Tailwind CSS v4 Theme Mapping */
+@theme inline {
+  --color-primary: var(--sh-primary);
+  --color-primary-hover: var(--sh-primary-hover);
+  --color-secondary: var(--sh-secondary);
+  --color-accent: var(--sh-accent);
+
+  --color-background: var(--sh-background);
+  --color-surface: var(--sh-surface);
+  --color-sidebar: var(--sh-sidebar);
+
+  --color-text-primary: var(--sh-text-primary);
+  --color-text-secondary: var(--sh-text-secondary);
+  --color-text-inverse: var(--sh-text-inverse);
+
+  --color-border: var(--sh-border);
+
+  --color-success: var(--sh-success);
+  --color-warning: var(--sh-warning);
+  --color-danger: var(--sh-danger);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--sh-background);
+  color: var(--sh-text-primary);
+  font-family: Arial, sans-serif;
+}

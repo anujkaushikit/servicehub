@@ -1,0 +1,53 @@
+
+/* =================================
+   SERVICEHUB THEME SYSTEM
+================================= */
+
+/* DEFAULT THEME */
+:root,
+[data-theme="default"] {
+  --sh-primary: #2563EB;
+  --sh-primary-hover: #1D4ED8;
+  --sh-secondary: #172554;
+  --sh-accent: #0F766E;
+
+  --sh-background: #F8FAFC;
+  --sh-surface: #FFFFFF;
+  --sh-sidebar: #172554;
+
+  --sh-text-primary: #0F172A;
+  --sh-text-secondary: #64748B;
+  --sh-text-inverse: #FFFFFF;
+
+  --sh-border: #E2E8F0;
+
+  --sh-success: #16A34A;
+  --sh-warning: #D97706;
+  --sh-danger: #DC2626;
+
+  --sh-radius-card: 12px;
+  --sh-radius-button: 8px;
+}
+
+/* GREEN THEME */
+[data-theme="green"] {
+  --sh-primary: #059669;
+  --sh-primary-hover: #047857;
+  --sh-secondary: #064E3B;
+  --sh-accent: #0D9488;
+
+  --sh-background: #F0FDF4;
+  --sh-surface: #FFFFFF;
+  --sh-sidebar: #064E3B;
+
+  --sh-text-primary: #064E3B;
+  --sh-text-secondary: #64748B;
+  --sh-text-inverse: #FFFFFF;
+
+  --sh-border: #D1FAE5;
+
+  --sh-success: #16A34A;
+  --sh-warning: #D97706;
+  --sh-danger: #DC2626;
+}
+ 
