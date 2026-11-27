@@ -1,13 +1,14 @@
-import type { SelectHTMLAttributes } from 'react'
 
+import type { SelectHTMLAttributes } from 'react'
 import type { FormOption } from '../../types/form.types'
 
-interface SelectProps
-  extends SelectHTMLAttributes<HTMLSelectElement> {
+interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
   label: string
   options: FormOption[]
   error?: string
   helperText?: string
+  hideLabel?: boolean
+  hideRequiredIndicator?: boolean
 }
 
 export default function Select({
@@ -15,6 +16,8 @@ export default function Select({
   options,
   error,
   helperText,
+  hideLabel = false,
+  hideRequiredIndicator = false,
   id,
   className = '',
   ...props
@@ -23,19 +26,22 @@ export default function Select({
 
   return (
     <div className="w-full space-y-1.5">
-      <label
-        htmlFor={selectId}
-        className="block text-sm font-medium text-text-primary"
-      >
-        {label}
-        {props.required && (
-          <span className="ml-1 text-danger">*</span>
-        )}
-      </label>
+      {!hideLabel && (
+        <label
+          htmlFor={selectId}
+          className="block text-sm font-medium text-text-primary"
+        >
+          {label}
+
+          {props.required && !hideRequiredIndicator && (
+            <span className="ml-1 text-danger">*</span>
+          )}
+        </label>
+      )}
 
       <select
         id={selectId}
-        className={`w-full rounded-lg border bg-surface px-3 py-2.5 text-sm text-text-primary outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/10 ${
+        className={`h-[42px] w-full rounded-lg border bg-surface px-3 text-sm text-text-primary outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/10 ${
           error ? 'border-danger' : 'border-border'
         } ${className}`}
         {...props}

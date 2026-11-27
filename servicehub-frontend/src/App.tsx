@@ -3,14 +3,21 @@ import { useState } from 'react'
 
 import LoginPage from './pages/LoginPage'
 import WelcomePage from './pages/WelcomePage'
-import OnboardingPage from './pages/onboarding/OnboardingPage'
+import OnboardingPage from './pages/onboarding/OnboardingPage' 
+import DashboardPage from './components/dashboard/DashboardPage'
+import DashboardLayout from './components/layouts/DashboardLayout'
 
 type WorkspaceType = 'shop' | 'company'
 
-type AppPage = 'login' | 'welcome' | 'onboarding'
+type AppPage =
+  | 'login'
+  | 'welcome'
+  | 'onboarding'
+  | 'dashboard'
 
 function App() {
   const [currentPage, setCurrentPage] = useState<AppPage>('login')
+
   const [selectedWorkspace, setSelectedWorkspace] =
     useState<WorkspaceType>('shop')
 
@@ -33,11 +40,20 @@ function App() {
     )
   }
 
+  if (currentPage === 'onboarding') {
+    return (
+      <OnboardingPage
+        workspace={selectedWorkspace}
+        onBack={() => setCurrentPage('welcome')}
+        onComplete={() => setCurrentPage('dashboard')}
+      />
+    )
+  }
+
   return (
-    <OnboardingPage
-      workspace={selectedWorkspace}
-      onBack={() => setCurrentPage('welcome')}
-    />
+    <DashboardLayout>
+      <DashboardPage workspace={selectedWorkspace} />
+    </DashboardLayout>
   )
 }
 

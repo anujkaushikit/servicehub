@@ -4,8 +4,8 @@ import { ArrowLeft, Building2, Store, Layers } from 'lucide-react'
 import DynamicForm from '../../components/forms/DynamicForm'
 import Button from '../../components/ui/Button'
 
-import shopSetupConfig from '../../config/shopSetup.config'
-import companySetupConfig from '../../config/companySetup.config'
+import { shopSetupConfig } from '../../config/shopSetup.config'
+import { companySetupConfig } from '../../config/companySetup.config'
 
 import type { FormValues } from '../../types/form.types'
 

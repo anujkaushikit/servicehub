@@ -1,113 +1,118 @@
 
 import type { DynamicFormConfig } from '../types/form.types'
 
-const shopSetupConfig: DynamicFormConfig = {
-  title: 'Set up your shop',
-  description: 'Tell us a little about your business.',
+export const shopSetupConfig: DynamicFormConfig = {
+  title: 'Create Your Shop Workspace',
+  description: 'Set up your shop details to get started.',
   submitLabel: 'Create Shop Workspace',
 
-  sections: [
+  steps: [
     {
-      title: 'Business Information',
-      description: 'Enter your basic shop details.',
-
-      fields: [
+      id: 'business',
+      title: 'Business Details',
+      description: 'Basic shop information',
+      sections: [
         {
-          name: 'businessName',
-          label: 'Business Name',
-          type: 'text',
-          placeholder: 'Enter your shop name',
-          required: true,
-        },
-        {
-          name: 'businessCategory',
-          label: 'Business Category',
-          type: 'select',
-          required: true,
-          options: [
-            { label: 'Retail Store', value: 'retail' },
-            { label: 'Salon & Beauty', value: 'salon' },
-            { label: 'Repair Services', value: 'repair' },
-            { label: 'Professional Services', value: 'professional' },
-            { label: 'Food & Restaurant', value: 'food' },
-            { label: 'Other', value: 'other' },
+          title: 'Business Information',
+          fields: [
+            {
+              name: 'businessName',
+              label: 'Business Name',
+              type: 'text',
+              placeholder: 'Enter business name',
+              required: true,
+            },
+            {
+              name: 'businessCategory',
+              label: 'Business Category',
+              type: 'select',
+              required: true,
+              options: [
+                { label: 'Retail', value: 'retail' },
+                { label: 'Salon', value: 'salon' },
+                { label: 'Repair', value: 'repair' },
+                { label: 'Professional Services', value: 'professional' },
+                { label: 'Food', value: 'food' },
+                { label: 'Other', value: 'other' },
+              ],
+            },
+            {
+              name: 'businessEmail',
+              label: 'Business Email',
+              type: 'email',
+              placeholder: 'Enter business email',
+              required: true,
+            },
+            {
+              name: 'businessPhone',
+              label: 'Business Phone',
+              type: 'tel',
+              placeholder: 'Enter business phone',
+              required: true,
+            },
           ],
         },
+      ],
+    },
+
+    {
+      id: 'owner',
+      title: 'Owner Details',
+      description: 'Primary owner information',
+      sections: [
         {
-          name: 'businessEmail',
-          label: 'Business Email',
-          type: 'email',
-          placeholder: 'business@example.com',
-          required: true,
-        },
-        {
-          name: 'businessPhone',
-          label: 'Business Phone',
-          type: 'tel',
-          placeholder: 'Enter mobile number',
-          required: true,
+          title: 'Owner Information',
+          fields: [
+            {
+              name: 'ownerName',
+              label: 'Owner Name',
+              type: 'text',
+              placeholder: 'Enter owner name',
+              required: true,
+            },
+            {
+              name: 'ownerEmail',
+              label: 'Owner Email',
+              type: 'email',
+              placeholder: 'Enter owner email',
+              required: true,
+            },
+          ],
         },
       ],
     },
 
     {
-      title: 'Owner Information',
-      description: 'Details of the business owner.',
-
-      fields: [
+      id: 'address',
+      title: 'Address',
+      description: 'Shop location details',
+      sections: [
         {
-          name: 'ownerName',
-          label: 'Owner Name',
-          type: 'text',
-          placeholder: 'Enter owner name',
-          required: true,
-        },
-        {
-          name: 'ownerEmail',
-          label: 'Owner Email',
-          type: 'email',
-          placeholder: 'owner@example.com',
-          required: true,
-        },
-      ],
-    },
-
-    {
-      title: 'Business Address',
-      description: 'Where is your business located?',
-
-      fields: [
-        {
-          name: 'address',
-          label: 'Address',
-          type: 'textarea',
-          placeholder: 'Enter complete business address',
-          required: true,
-        },
-        {
-          name: 'city',
-          label: 'City',
-          type: 'text',
-          placeholder: 'Enter city',
-          required: true,
-        },
-        {
-          name: 'state',
-          label: 'State',
-          type: 'text',
-          placeholder: 'Enter state',
-          required: true,
-        },
-        {
-          name: 'pincode',
-          label: 'PIN Code',
-          type: 'text',
-          placeholder: 'Enter PIN code',
-          required: true,
+          title: 'Business Address',
+          fields: [
+            {
+              name: 'location',
+              label: 'Business Location',
+              type: 'location',
+              required: true,
+            },
+            {
+              name: 'address',
+              label: 'Street Address',
+              type: 'textarea',
+              placeholder: 'Enter street address',
+              required: true,
+            }, 
+            {
+              name: 'pincode',
+              label: 'Postal / ZIP Code',
+              type: 'postal',
+              required: false,
+              placeholder: 'Enter postal / ZIP code',
+            },
+          ],
         },
       ],
     },
   ],
 }
-
-export default shopSetupConfig

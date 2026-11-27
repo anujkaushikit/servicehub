@@ -6,6 +6,8 @@ export type FormFieldType =
   | 'url'
   | 'textarea'
   | 'select'
+  | 'location'
+  | 'postal'
 
 export interface FormOption {
   label: string
@@ -30,11 +32,18 @@ export interface FormSectionConfig {
   fields: FormFieldConfig[]
 }
 
+export interface FormStepConfig {
+  id: string
+  title: string
+  description?: string
+  sections: FormSectionConfig[]
+}
+
 export interface DynamicFormConfig {
   title: string
   description?: string
   submitLabel?: string
-  sections: FormSectionConfig[]
+  steps: FormStepConfig[]
 }
 
 export type FormValues = Record<string, string>
