@@ -2,37 +2,36 @@
 import { ArrowLeft, Building2, Store, Layers } from 'lucide-react'
 
 import DynamicForm from '../../components/forms/DynamicForm'
-import Button from '../../components/ui/Button'
-
 import { shopSetupConfig } from '../../config/shopSetup.config'
 import { companySetupConfig } from '../../config/companySetup.config'
 
 import type { FormValues } from '../../types/form.types'
-
-type WorkspaceType = 'shop' | 'company'
+import type { WorkspaceType } from '../../types/dashboard.types'
 
 interface OnboardingPageProps {
   workspace: WorkspaceType
   onBack: () => void
+  onComplete: (values: FormValues) => void
 }
 
 export default function OnboardingPage({
   workspace,
   onBack,
+  onComplete,
 }: OnboardingPageProps) {
   const config =
-    workspace === 'shop'
-      ? shopSetupConfig
-      : companySetupConfig
+    workspace === 'shop' ? shopSetupConfig : companySetupConfig
 
   const handleSubmit = (values: FormValues) => {
     console.log('Workspace setup values:', values)
 
     alert(
       workspace === 'shop'
-        ? 'Shop setup form submitted successfully!'
-        : 'Company setup form submitted successfully!'
+        ? 'Shop setup completed successfully!'
+        : 'Company setup completed successfully!'
     )
+
+    onComplete(values)
   }
 
   return (

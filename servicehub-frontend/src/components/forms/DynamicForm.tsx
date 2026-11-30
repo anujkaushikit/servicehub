@@ -287,10 +287,13 @@ export default function DynamicForm({
             ) : (
               <Button
                 type="button"
-                onClick={handleNext}
+                onClick={(event) => {
+                  event.preventDefault()
+                  handleNext()
+                }}
               >
                 Next
-              </Button>
+              </Button> 
             )}
 
           </div>

@@ -145,9 +145,8 @@ export default function Sidebar({
           >
             <ChevronLeft
               size={19}
-              className={`transition-transform ${
-                isCollapsed ? 'rotate-180' : ''
-              }`}
+              className={`transition-transform ${isCollapsed ? 'rotate-180' : ''
+                }`}
             />
 
             {!isCollapsed && (
