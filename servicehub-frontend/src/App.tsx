@@ -8,6 +8,7 @@ import DashboardPage from './components/dashboard/DashboardPage'
 import DashboardLayout from './components/layouts/DashboardLayout'
 
 import CustomersPage from './components/customers/CustomersPage'
+import ProductsPage from './components/products/ProductsPage'
 
 import type { WorkspaceType } from './types/dashboard.types'
 import type { FormValues } from './types/form.types'
@@ -69,6 +70,10 @@ function App() {
     return <CustomersPage />
   }
 
+  if (activeItem === 'Products') {
+    return <ProductsPage />
+  }
+  
   return (
     <div className="rounded-xl border border-border bg-surface p-6">
       <h2 className="text-xl font-semibold text-text-primary">

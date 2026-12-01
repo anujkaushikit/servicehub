@@ -27,7 +27,7 @@ const navigation = [
     items: [
       { name: 'Overview', icon: LayoutDashboard },
       { name: 'Customers', icon: Users },
-      { name: 'Services', icon: BriefcaseBusiness },
+      { name: 'Products', icon: BriefcaseBusiness },
       { name: 'Bookings', icon: CalendarDays },
       { name: 'Team', icon: UsersRound },
       { name: 'Reports', icon: ChartColumn },
