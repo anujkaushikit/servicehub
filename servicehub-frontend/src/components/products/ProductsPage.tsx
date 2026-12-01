@@ -1,13 +1,6 @@
 
 import { useState } from 'react'
-import {
-  Plus,
-  ArrowLeft,
-  Pencil,
-  Eye,
-  Trash2,
-  Download,
-} from 'lucide-react'
+import { Plus, ArrowLeft, Pencil, Download,} from 'lucide-react'
 
 import DataTable from '../data-table/DataTable'
 import DynamicForm from '../forms/DynamicForm'
@@ -18,12 +11,7 @@ import { productsData } from '../../config/products.config'
 import { productColumns } from '../../config/product-table.config'
 import { productFormConfig } from '../../config/product-form.config'
 
-import type {
-  Product,
-  ProductTypeFilter,
-  ProductStatusFilter,
-} from '../../types/product.types'
-
+import type { Product, ProductTypeFilter, ProductStatusFilter,} from '../../types/product.types'
 import type { FormValues } from '../../types/form.types'
 import type { DashboardStat } from '../../types/dashboard.types'
 import type { TableAction } from '../../types/table.types'
@@ -230,7 +218,7 @@ export default function ProductsPage() {
         type: editingProduct.type,
         category: editingProduct.category,
         description: editingProduct.description,
-        price: editingProduct.price,
+        price: editingProduct.price.toString(),
         status: editingProduct.status,
       }
     : {

@@ -3,6 +3,7 @@ export type FormFieldType =
   | 'email'
   | 'tel'
   | 'number'
+  | 'date'
   | 'url'
   | 'textarea'
   | 'select'
@@ -20,6 +21,7 @@ export interface FormFieldConfig {
   type: FormFieldType
   placeholder?: string
   required?: boolean
+  readOnly?: boolean
   helperText?: string
   options?: FormOption[]
   minLength?: number

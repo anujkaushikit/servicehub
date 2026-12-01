@@ -14,7 +14,7 @@ import Button from '../components/ui/Button'
 import Input from '../components/ui/Input'
 
 interface LoginPageProps {
-  onLogin: () => void
+  onLogin: (email: string) => boolean
 }
 
 export default function LoginPage({ onLogin }: LoginPageProps) { 
@@ -23,11 +23,20 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [message, setMessage] = useState('')
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
 
- const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
-  e.preventDefault()
-  onLogin()
- } 
+    const authenticated = onLogin(email)
+
+    if (!authenticated) {
+      setMessage(
+        'No demo account found. Please enter a registered demo email.'
+      )
+      return
+    }
+
+    setMessage('')
+  }
 
   return (
     <main className="grid min-h-screen bg-background lg:grid-cols-2">
@@ -222,7 +231,18 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
                 {message}
               </div>
             )}
+            <div className="rounded-lg border border-border bg-background p-3">
+              <p className="mb-2 text-xs font-semibold text-text-primary">
+                Demo accounts (use any password)
+              </p>
 
+              <div className="space-y-1 text-xs text-text-secondary">
+                <p>Owner: owner@servicehub.demo</p>
+                <p>HR: hr@servicehub.demo</p>
+                <p>Manager: manager@servicehub.demo</p>
+                <p>Employee: employee@servicehub.demo</p>
+              </div>
+            </div>
             {/* Submit */}
             <Button
               type="submit"

@@ -191,7 +191,32 @@ export default function DynamicForm({
                               values={values}
                               onChange={handleChange}
                             />
-                          ) : field.type === 'select' ? (
+                          ) : field.type === 'date' ? (
+                          <div className="space-y-2">
+                            <label className="block text-sm font-medium text-text-primary">
+                              {field.label}
+                              {field.required && (
+                                <span className="ml-1 text-danger">*</span>
+                              )}
+                            </label>
+
+                            <input
+                              type="date"
+                              name={field.name}
+                              value={values[field.name] ?? ''}
+                              required={field.required}
+                              onChange={(event) =>
+                                handleChange(field.name, event.target.value)
+                              }
+                              className="w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-text-primary outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+                            />
+
+                            {field.helperText && (
+                              <p className="text-xs text-text-secondary">
+                                {field.helperText}
+                              </p>
+                            )}
+                          </div>) : field.type === 'select' ? (
                             <Select
                               name={field.name}
                               label={field.label}
@@ -248,14 +273,12 @@ export default function DynamicForm({
                               value={values[field.name] ?? ''}
                               placeholder={field.placeholder}
                               required={field.required}
+                              readOnly={field.readOnly}
                               minLength={field.minLength}
                               maxLength={field.maxLength}
                               helperText={field.helperText}
                               onChange={(event) =>
-                                handleChange(
-                                  field.name,
-                                  event.target.value
-                                )
+                                handleChange(field.name, event.target.value)
                               }
                             />
                           )}

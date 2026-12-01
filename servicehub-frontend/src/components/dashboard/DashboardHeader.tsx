@@ -5,16 +5,18 @@ interface DashboardHeaderProps {
   title: string
   description: string
 }
-
-export default function DashboardHeader({
-  title,
-  description,
-}: DashboardHeaderProps) {
-  const today = new Intl.DateTimeFormat('en-IN', {
+function getTodayDate() {
+  return new Intl.DateTimeFormat('en-IN', {
     day: 'numeric',
     month: 'long',
     year: 'numeric',
   }).format(new Date())
+}
+export default function DashboardHeader({
+  title,
+  description,
+}: DashboardHeaderProps) {
+  const today = getTodayDate()
 
   return (
     <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">

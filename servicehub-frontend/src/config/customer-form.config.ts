@@ -10,19 +10,15 @@ export const customerFormConfig: DynamicFormConfig = {
     {
       id: 'customer-details',
       title: 'Customer Details',
-      description: 'Enter the basic customer information.',
-
+      description: 'Enter the customer personal information.',
       sections: [
         {
           title: 'Personal Information',
-          description: 'Basic contact details of the customer.',
-
           fields: [
             {
               name: 'name',
               label: 'Customer Name',
               type: 'text',
-              placeholder: 'Enter customer name',
               required: true,
               minLength: 2,
               maxLength: 100,
@@ -31,7 +27,6 @@ export const customerFormConfig: DynamicFormConfig = {
               name: 'email',
               label: 'Email Address',
               type: 'email',
-              placeholder: 'example@email.com',
               required: true,
             },
             {
@@ -44,22 +39,18 @@ export const customerFormConfig: DynamicFormConfig = {
         },
       ],
     },
-
     {
       id: 'business-details',
       title: 'Business Details',
-      description: 'Enter company and customer classification details.',
-
+      description: 'Enter company and customer status information.',
       sections: [
         {
           title: 'Company Information',
-
           fields: [
             {
               name: 'company',
               label: 'Company Name',
               type: 'text',
-              placeholder: 'Enter company name',
               maxLength: 150,
             },
             {

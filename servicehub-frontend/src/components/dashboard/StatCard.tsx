@@ -3,6 +3,7 @@ import {
   Users,
   Package,
   CalendarCheck,
+  CalendarDays,
   IndianRupee,
   Building2,
   ClipboardList,
@@ -16,6 +17,8 @@ import {
   TrendingUp,
   TrendingDown,
   Minus,
+  Clock,
+  CheckCircle2,
 } from 'lucide-react'
 
 import Card from '../ui/Card'
@@ -29,6 +32,9 @@ const iconMap = {
   users: Users,
   package: Package,
   'calendar-check': CalendarCheck,
+  'calendar-days': CalendarDays,
+  clock: Clock,
+  'check-circle': CheckCircle2,
   'indian-rupee': IndianRupee,
   'building-2': Building2,
   'clipboard-list': ClipboardList,
@@ -42,8 +48,7 @@ const iconMap = {
 }
 
 export default function StatCard({ stat }: StatCardProps) {
-  const Icon =
-    iconMap[stat.icon as keyof typeof iconMap] ?? Minus
+  const Icon = iconMap[stat.icon as keyof typeof iconMap] ?? Minus
 
   const TrendIcon =
     stat.trend === 'up'

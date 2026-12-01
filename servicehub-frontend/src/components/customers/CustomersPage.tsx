@@ -1,6 +1,6 @@
 
 import { useState } from 'react'
-import { Plus, ArrowLeft, Pencil, Eye, Trash2, Download } from 'lucide-react' 
+import { Plus, ArrowLeft, Pencil, Download } from 'lucide-react' 
 import { exportToCsv } from '../../utils/exportToCsv'
 
 import DataTable from '../data-table/DataTable'
