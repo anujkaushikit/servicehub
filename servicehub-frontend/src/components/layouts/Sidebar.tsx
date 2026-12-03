@@ -25,7 +25,7 @@ const navigation = [
   {
     title: 'WORKSPACE',
     items: [
-      { name: 'Overview', icon: LayoutDashboard },
+      { name: 'Dashboard', icon: LayoutDashboard },
       { name: 'Customers', icon: Users },
       { name: 'Products', icon: BriefcaseBusiness },
       { name: 'Bookings', icon: CalendarDays },

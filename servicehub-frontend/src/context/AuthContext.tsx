@@ -1,4 +1,4 @@
-import {  createContext, useContext,useState,  type ReactNode,} from 'react'
+import {useContext, createContext, useState,  type ReactNode,} from 'react'
 
 import type { AuthUser, UserRole } from '../types/auth.types'
 import { demoUsers } from '../config/auth.config'
@@ -58,14 +58,13 @@ export function AuthProvider({ children }: AuthProviderProps) {
   )
 }
 
-export function useAuth() {
+function useAuth() {
   const context = useContext(AuthContext)
 
   if (!context) {
-    throw new Error(
-      'useAuth must be used inside AuthProvider'
-    )
+    throw new Error('useAuth must be used inside AuthProvider')
   }
 
   return context
 }
+export { useAuth, AuthContext }

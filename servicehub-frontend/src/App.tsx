@@ -4,15 +4,18 @@ import { useAuth } from './context/AuthContext'
 import LoginPage from './pages/LoginPage'
 import WelcomePage from './pages/WelcomePage'
 import OnboardingPage from './pages/onboarding/OnboardingPage'
-
-import DashboardPage from './components/dashboard/DashboardPage'
+ 
 import DashboardLayout from './components/layouts/DashboardLayout'
+import OverviewPage from './components/overview/OverviewPage'
 import CustomersPage from './components/customers/CustomersPage'
 import ProductsPage from './components/products/ProductsPage'
 import BookingsPage from './components/bookings/BookingsPage'
 import TeamPage from './components/team/TeamPage'
+import ReportsPage from './components/reports/ReportsPage'
 
 import type { WorkspaceType } from './types/dashboard.types'
+
+
 
 
 type AppPage = 'login' | 'welcome' | 'onboarding' | 'dashboard'
@@ -60,7 +63,7 @@ function App() {
         onBack={() => setCurrentPage('welcome')}
         onComplete={(values) => { 
           console.log('Completed workspace data:', values)
-          setActiveItem('Overview')
+          setActiveItem('dashboard')
           setCurrentPage('dashboard')
         }}
       />
@@ -68,8 +71,9 @@ function App() {
   }
 
   const renderPage = () => {
-  if (activeItem === 'Overview') {
-    return <DashboardPage workspace={selectedWorkspace} />
+   
+  if (activeItem === 'Dashboard') {
+    return <OverviewPage workspace={selectedWorkspace} />
   }
 
   if (activeItem === 'Customers') {
@@ -84,6 +88,9 @@ function App() {
   }
   if (activeItem === 'Team') {
     return <TeamPage />
+  }
+  if (activeItem === 'Reports') {
+    return <ReportsPage workspace={selectedWorkspace} />
   }
   return (
     <div className="rounded-xl border border-border bg-surface p-6">

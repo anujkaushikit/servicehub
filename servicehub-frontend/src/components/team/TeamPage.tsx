@@ -7,15 +7,18 @@ import {
   Download,
 } from 'lucide-react'
 import { generateEmployeeId } from '../../utils/generateEmployeeId'
-
 import DataTable from '../data-table/DataTable'
 import DynamicForm from '../forms/DynamicForm'
 import StatCard from '../dashboard/StatCard'
 import Button from '../ui/Button'
 
+import { useAuth } from '../../context/AuthContext'
+
 import { teamData } from '../../config/team.config'
 import { teamColumns } from '../../config/team-table.config'
 import { teamFormConfig } from '../../config/team-form.config'
+
+import { hasPermission } from '../../config/permissions.config'
 
 import type {
   TeamMember,
@@ -36,11 +39,24 @@ export default function TeamPage() {
   const [editingMember, setEditingMember] = useState<TeamMember | null>(null)
   const [viewingMember, setViewingMember] = useState<TeamMember | null>(null)
 
-  const [statusFilter, setStatusFilter] =
-    useState<TeamMemberStatusFilter>('All')
+  const [statusFilter, setStatusFilter] = useState<TeamMemberStatusFilter>('All')
 
   const [searchTerm, setSearchTerm] = useState('')
 
+  const { user } = useAuth()
+
+  const canCreate = Boolean(
+    user && hasPermission(user.role, 'team.create')
+  )
+
+  const canUpdate = Boolean(
+    user && hasPermission(user.role, 'team.update')
+  )
+
+  const canDelete = Boolean(
+    user && hasPermission(user.role, 'team.delete')
+  )
+  const canView = Boolean(user && hasPermission(user.role, 'team.view'))
   // Dashboard statistics
   const activeMembers = teamMembers.filter(
     member => member.status === 'Active'
@@ -119,17 +135,20 @@ export default function TeamPage() {
   })
 
   const handleAddMember = () => {
+    if (!canCreate) return
     setEditingMember(null)
     setShowForm(true)
   }
 
   const handleEditMember = (member: TeamMember) => {
+    if (!canUpdate) return
     setViewingMember(null)
     setEditingMember(member)
     setShowForm(true)
   }
 
   const handleDeleteMember = (member: TeamMember) => {
+    if (!canDelete) return
     const confirmed = window.confirm(
       `Are you sure you want to delete ${member.name}?`
     )
@@ -144,6 +163,9 @@ export default function TeamPage() {
   }
 
   const handleSubmit = (values: FormValues) => {
+    if (editingMember && !canUpdate) return
+    if (!editingMember && !canCreate) return
+
     if (editingMember) {
       setTeamMembers(previous =>
         previous.map(member =>
@@ -168,7 +190,7 @@ export default function TeamPage() {
     } else {
       const newMember: TeamMember = {
         id: `TM-${String(Date.now()).slice(-6)}`,
-        employeeId: values.employeeId,
+        employeeId: generateEmployeeId(teamMembers),
         name: values.name,
         email: values.email,
         phone: values.phone,
@@ -210,20 +232,28 @@ export default function TeamPage() {
   }
 
   const teamActions: TableAction<TeamMember>[] = [
-    {
-      label: 'View',
-      onClick: member => setViewingMember(member),
-    },
-    {
-      label: 'Edit',
-      onClick: handleEditMember,
-    },
-    {
-      label: 'Delete',
-      variant: 'danger',
-      onClick: handleDeleteMember,
-    },
-  ]
+  {
+    label: 'View',
+    onClick: member => setViewingMember(member),
+  },
+  ...(canUpdate
+    ? [
+        {
+          label: 'Edit',
+          onClick: handleEditMember,
+        } satisfies TableAction<TeamMember>,
+      ]
+    : []),
+      ...(canDelete
+        ? [
+            {
+              label: 'Delete',
+              variant: 'danger' as const,
+              onClick: handleDeleteMember,
+            },
+          ]
+        : []),
+    ]
 
   const activeFormConfig = editingMember
     ? {
@@ -234,8 +264,7 @@ export default function TeamPage() {
       }
     : teamFormConfig
 
-  const initialFormValues: FormValues = editingMember
-  ? {
+  const initialFormValues: FormValues = editingMember ? {
       employeeId: editingMember.employeeId,
       name: editingMember.name,
       email: editingMember.email,
@@ -275,10 +304,12 @@ export default function TeamPage() {
             </p>
           </div>
 
-          <Button onClick={() => handleEditMember(viewingMember)}>
-            <Pencil size={16} />
-            Edit Employee
-          </Button>
+          {canUpdate && (
+            <Button onClick={() => handleEditMember(viewingMember)}>
+              <Pencil size={16} />
+              Edit Employee
+            </Button>
+          )}
         </div>
 
         <div className="rounded-xl border border-border bg-surface p-6">
@@ -344,7 +375,16 @@ export default function TeamPage() {
       </div>
     )
   }
-
+  if (!canView) {
+    return (
+      <div className="p-6 text-center">
+        <h2 className="text-xl font-semibold">Access Denied</h2>
+        <p className="mt-2 text-gray-500">
+          You don't have permission to view team members.
+        </p>
+      </div>
+    )
+  }
   // Main Team Management page
   return (
     <div className="space-y-6">
@@ -368,10 +408,12 @@ export default function TeamPage() {
             Export CSV
           </Button>
 
-          <Button onClick={handleAddMember}>
-            <Plus size={18} />
-            Add Team Member
-          </Button>
+          {canCreate && (
+            <Button onClick={handleAddMember}>
+              <Plus size={18} />
+              Add Team Member
+            </Button>
+          )}
         </div>
       </div>
 

@@ -1,14 +1,6 @@
 
 import { useState } from 'react'
-import {
-  Menu,
-  Search,
-  Bell,
-  ChevronDown,
-  UserRound,
-  Settings,
-  LogOut,
-} from 'lucide-react'
+import { Menu,Search,Bell,ChevronDown,UserRound,Settings,LogOut,} from 'lucide-react'
 
 interface TopbarProps {
   onMenuClick: () => void
