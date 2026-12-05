@@ -1,23 +1,23 @@
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
 # Dependencies
 node_modules/
 
 # Build output
 dist/
-dist-ssr/
+build/
 
-# Environment variables
-.env
-.env.*
-!.env.example
+# Generated Prisma client
+servicehub-backend/src/generated/prisma/
 
-# Logs
-*.log
-npm-debug.log*
+# TypeScript cache
+*.tsbuildinfo
 
-# Editor
-.vscode/
-.idea/
-
-# OS
-.DS_Store
-Thumbs.db
+# IDE and AI tool-generated files
+servicehub-backend/.agents/
+servicehub-backend/.claude/
+servicehub-backend/.windsurf/

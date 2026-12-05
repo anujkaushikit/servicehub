@@ -1,5 +1,10 @@
-import {useContext, createContext, useState,  type ReactNode,} from 'react'
 
+import {
+  useContext,
+  createContext,
+  useState,
+  type ReactNode,
+} from 'react'
 import type { AuthUser, UserRole } from '../types/auth.types'
 import { demoUsers } from '../config/auth.config'
 
@@ -8,6 +13,7 @@ interface AuthContextType {
   login: (email: string) => boolean
   logout: () => void
   switchRole: (role: UserRole) => void
+  updateProfile: (updates: Partial<AuthUser>) => void
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(
@@ -49,9 +55,30 @@ export function AuthProvider({ children }: AuthProviderProps) {
     }
   }
 
+  const updateProfile = (updates: Partial<AuthUser>) => {
+    setUser((currentUser) => {
+      if (!currentUser) return null
+
+      return {
+        ...currentUser,
+        ...updates,
+        id: currentUser.id,
+        tenantId: currentUser.tenantId,
+        role: currentUser.role,
+        updatedAt: new Date().toISOString(),
+      }
+    })
+  }
+
   return (
     <AuthContext.Provider
-      value={{ user, login, logout, switchRole }}
+      value={{
+        user,
+        login,
+        logout,
+        switchRole,
+        updateProfile,
+      }}
     >
       {children}
     </AuthContext.Provider>
@@ -67,4 +94,5 @@ function useAuth() {
 
   return context
 }
+
 export { useAuth, AuthContext }

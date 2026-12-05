@@ -1,3 +1,4 @@
+
 export type UserRole =
   | 'Owner'
   | 'Admin'
@@ -12,6 +13,13 @@ export interface AuthUser {
   email: string
   role: UserRole
   department?: string
+  phone?: string
+  jobTitle?: string
+  employeeId?: string
+  profileImage?: string
+  accountStatus?: 'Active' | 'Inactive'
+  createdAt?: string
+  updatedAt?: string
 }
 
 export interface AuthSession {

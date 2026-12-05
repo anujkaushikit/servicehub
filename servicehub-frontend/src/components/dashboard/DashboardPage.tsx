@@ -1,10 +1,10 @@
-  
+
 import DashboardHeader from './DashboardHeader'
 import DashboardStats from './DashboardStats'
 import QuickActions from './QuickActions'
 import RecentActivity from './RecentActivity'
-
 import { dashboardConfig } from '../../config/dashboard.config'
+import { getWorkspace } from '../../utils/workspaceStorage'
 import type { WorkspaceType } from '../../types/dashboard.types'
 
 interface DashboardPageProps {
@@ -17,12 +17,19 @@ export default function DashboardPage({
   onActionClick,
 }: DashboardPageProps) {
   const config = dashboardConfig[workspace]
+  const workspaceData = getWorkspace(workspace)
+
+  const workspaceName =
+    workspaceData?.details.businessName ||
+    workspaceData?.details.companyName ||
+    ''
 
   return (
     <div className="w-full space-y-8">
       <DashboardHeader
         title={config.title}
         description={config.description}
+        workspaceName={workspaceName}
       />
 
       <DashboardStats stats={config.stats} />

@@ -1,48 +1,99 @@
-
-import { useState } from 'react'
+import { lazy, Suspense, useState } from 'react'
 import { useAuth } from './context/AuthContext'
+import DashboardLayout from './components/layouts/DashboardLayout'
 import LoginPage from './pages/LoginPage'
 import WelcomePage from './pages/WelcomePage'
-import OnboardingPage from './pages/onboarding/OnboardingPage'
- 
-import DashboardLayout from './components/layouts/DashboardLayout'
-import OverviewPage from './components/overview/OverviewPage'
-import CustomersPage from './components/customers/CustomersPage'
-import ProductsPage from './components/products/ProductsPage'
-import BookingsPage from './components/bookings/BookingsPage'
-import TeamPage from './components/team/TeamPage'
-import ReportsPage from './components/reports/ReportsPage'
-
 import type { WorkspaceType } from './types/dashboard.types'
+import {
+  getActiveWorkspace,
+  getWorkspaces,
+  saveWorkspace,
+  setActiveWorkspace,
+} from './utils/workspaceStorage'
 
+const OnboardingPage = lazy(
+  () => import('./pages/onboarding/OnboardingPage')
+)
+const OverviewPage = lazy(
+  () => import('./components/overview/OverviewPage')
+)
+const CustomersPage = lazy(
+  () => import('./components/customers/CustomersPage')
+)
+const ProductsPage = lazy(
+  () => import('./components/products/ProductsPage')
+)
+const BookingsPage = lazy(
+  () => import('./components/bookings/BookingsPage')
+)
+const TeamPage = lazy(
+  () => import('./components/team/TeamPage')
+)
+const ReportsPage = lazy(
+  () => import('./components/reports/ReportsPage')
+)
+const ProfilePage = lazy(
+  () => import('./components/profile/ProfilePage')
+)
+const SettingsPage = lazy(
+  () => import('./components/settings/SettingsPage')
+)
 
-
+function PageLoader() {
+  return (
+    <div className="flex min-h-[300px] items-center justify-center">
+      <div className="text-center">
+        <div className="mx-auto h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent" />
+        <p className="mt-3 text-sm text-text-secondary">
+          Loading page...
+        </p>
+      </div>
+    </div>
+  )
+}
 
 type AppPage = 'login' | 'welcome' | 'onboarding' | 'dashboard'
 
 function App() {
-  
-  const { login } = useAuth()
-  
+  const { login, logout } = useAuth()
+
   const [currentPage, setCurrentPage] = useState<AppPage>('login')
 
-  const [selectedWorkspace, setSelectedWorkspace] =  useState<WorkspaceType>('shop')
+  const [selectedWorkspace, setSelectedWorkspace] =
+    useState<WorkspaceType>(() => getActiveWorkspace() ?? 'shop')
 
-  const [activeItem, setActiveItem] = useState('Overview')
+  const [activeItem, setActiveItem] = useState('Dashboard')
+
+  const handleLogin = (email: string) => {
+    const authenticated = login(email)
+
+    if (!authenticated) return false
+
+    const workspaces = getWorkspaces()
+    const savedActiveWorkspace = getActiveWorkspace()
+
+    const existingWorkspace =
+      savedActiveWorkspace && workspaces[savedActiveWorkspace]
+        ? savedActiveWorkspace
+        : workspaces.shop
+          ? 'shop'
+          : workspaces.company
+            ? 'company'
+            : null
+
+    if (existingWorkspace) {
+      setSelectedWorkspace(existingWorkspace)
+      setActiveWorkspace(existingWorkspace)
+      setCurrentPage('dashboard')
+    } else {
+      setCurrentPage('welcome')
+    }
+
+    return true
+  }
+
   if (currentPage === 'login') {
-    return (
-      <LoginPage
-        onLogin={(email) => {
-          const authenticated = login(email)
-
-          if (authenticated) {
-            setCurrentPage('welcome')
-          }
-
-          return authenticated
-        }}
-      />
-    )
+    return <LoginPage onLogin={handleLogin} />
   }
 
   if (currentPage === 'welcome') {
@@ -50,6 +101,7 @@ function App() {
       <WelcomePage
         onWorkspaceSelected={(workspace) => {
           setSelectedWorkspace(workspace)
+          setActiveWorkspace(workspace)
           setCurrentPage('onboarding')
         }}
       />
@@ -58,59 +110,72 @@ function App() {
 
   if (currentPage === 'onboarding') {
     return (
-      <OnboardingPage
-        workspace={selectedWorkspace}
-        onBack={() => setCurrentPage('welcome')}
-        onComplete={(values) => { 
-          console.log('Completed workspace data:', values)
-          setActiveItem('dashboard')
-          setCurrentPage('dashboard')
-        }}
-      />
+      <Suspense fallback={<PageLoader />}>
+        <OnboardingPage
+          workspace={selectedWorkspace}
+          onBack={() => setCurrentPage('welcome')}
+          onComplete={(values) => {
+            saveWorkspace(selectedWorkspace, values)
+            setActiveItem('Dashboard')
+            setCurrentPage('dashboard')
+          }}
+        />
+      </Suspense>
     )
   }
 
-  const renderPage = () => {
-   
-  if (activeItem === 'Dashboard') {
-    return <OverviewPage workspace={selectedWorkspace} />
-  }
+const handleLogout = () => {
+  logout()
+  // Clear ServiceHub workspace data
+  localStorage.removeItem('servicehub-workspaces')
+  localStorage.removeItem('servicehub-active-workspace')
 
-  if (activeItem === 'Customers') {
-    return <CustomersPage />
-  }
-
-  if (activeItem === 'Products') {
-    return <ProductsPage />
-  }
-  if (activeItem === 'Bookings') {
-    return <BookingsPage />
-  }
-  if (activeItem === 'Team') {
-    return <TeamPage />
-  }
-  if (activeItem === 'Reports') {
-    return <ReportsPage workspace={selectedWorkspace} />
-  }
-  return (
-    <div className="rounded-xl border border-border bg-surface p-6">
-      <h2 className="text-xl font-semibold text-text-primary">
-        {activeItem}
-      </h2>
-      <p className="mt-2 text-text-secondary">
-        This module is coming soon.
-      </p>
-    </div>
-  )
+  setSelectedWorkspace('shop')
+  setActiveItem('Dashboard')
+  setCurrentPage('login')
 }
+  const renderPage = () => {
+    if (activeItem === 'Dashboard') {
+      return <OverviewPage workspace={selectedWorkspace} />
+    }
 
+    if (activeItem === 'Customers') return <CustomersPage />
+    if (activeItem === 'Products') return <ProductsPage />
+    if (activeItem === 'Bookings') return <BookingsPage />
+    if (activeItem === 'Team') return <TeamPage />
+
+    if (activeItem === 'Reports') {
+      return <ReportsPage workspace={selectedWorkspace} />
+    }
+
+    if (activeItem === 'Settings') {
+      return <SettingsPage workspace={selectedWorkspace} />
+    }
+    if (activeItem === 'My Profile') {
+      return <ProfilePage />
+    }
+    return (
+      <div className="rounded-xl border border-border bg-surface p-6">
+        <h2 className="text-xl font-semibold text-text-primary">
+          {activeItem}
+        </h2>
+        <p className="mt-2 text-text-secondary">
+          This module is coming soon.
+        </p>
+      </div>
+    )
+  }
   return (
     <DashboardLayout
       pageTitle={activeItem}
       activeItem={activeItem}
       onNavigate={setActiveItem}
+      workspace={selectedWorkspace}
+      onLogout={handleLogout}
     >
-      {renderPage()}
+      <Suspense fallback={<PageLoader />}>
+        {renderPage()}
+      </Suspense>
     </DashboardLayout>
   )
 }
